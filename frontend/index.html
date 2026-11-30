@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101521">
+  <title>JARVIS</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand-mark">J</div>
+      <div><h1>JARVIS</h1><p id="status">Personal AI · Initializing</p></div>
+      <button class="icon-button" id="voiceToggle" aria-label="Voice input">🎙</button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="orb"><div class="orb-core"></div></div>
+        <h2>At your command.</h2>
+        <p>Ask, plan, remember, or get something done.</p>
+      </section>
+      <div class="quick-actions">
+        <button data-prompt="What can you do?">Capabilities</button>
+        <button data-prompt="Help me plan today's priority">Plan my day</button>
+        <button data-prompt="Show my tasks">My tasks</button>
+        <button data-prompt="Show my memories">Memory</button>
+      </div>
+      <section class="chat" id="chat" aria-live="polite">
+        <div class="message assistant">JARVIS is ready. Try “help”, “remember ...”, or “add task ...”.</div>
+      </section>
+    </main>
+    <form id="chatForm">
+      <input id="messageInput" autocomplete="off" placeholder="Message JARVIS..." aria-label="Message JARVIS">
+      <button id="sendButton" type="submit">➤</button>
+    </form>
+    <nav class="bottom-nav">
+      <button class="active" data-panel="chat">Chat</button>
+      <button data-panel="tasks">Tasks</button>
+      <button data-panel="memory">Memory</button>
+    </nav>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
