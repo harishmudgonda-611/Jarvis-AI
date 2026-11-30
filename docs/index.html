@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101521"><meta name="description" content="Personal offline-first JARVIS assistant">
+<title>JARVIS AI</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+</head><body>
+<div class="app-shell">
+<header><div class="brand-mark">J</div><div><h1>JARVIS</h1><p id="status">Personal assistant · Offline ready</p></div><button class="icon-button" id="voiceToggle" aria-label="Voice input">🎙</button></header>
+<main><section class="hero"><div class="orb"><div class="orb-core"></div></div><h2>At your command.</h2><p>Offline commands · Tasks · Personal memory</p></section>
+<div class="quick-actions"><button data-prompt="help">Help</button><button data-prompt="plan my day">Plan my day</button><button data-prompt="show tasks">Tasks</button><button data-prompt="show memory">Memory</button></div>
+<section class="chat" id="chat" aria-live="polite"><div class="message assistant">JARVIS is ready on this device. Type <b>help</b> to see commands.</div></section></main>
+<form id="chatForm"><input id="messageInput" autocomplete="off" placeholder="Message JARVIS..." aria-label="Message JARVIS"><button id="sendButton" type="submit">➤</button></form>
+<nav class="bottom-nav"><button class="active" data-panel="chat">Chat</button><button data-panel="tasks">Tasks</button><button data-panel="memory">Memory</button></nav>
+<footer>Private local storage · No cloud · No trading execution</footer>
+</div><script src="./app.js"></script></body></html>
