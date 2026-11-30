@@ -58,4 +58,4 @@ async function loadMemory(){
 }
 document.querySelectorAll('[data-panel]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-panel]').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(btn.dataset.panel==='tasks')loadTasks();else if(btn.dataset.panel==='memory')loadMemory();else{chat.innerHTML='<div class="message assistant">JARVIS is ready. What would you like to do?</div>'}}));
 fetch('/api/health').then(r=>r.json()).then(d=>statusEl.textContent='Online · '+d.version).catch(()=>statusEl.textContent='Offline');
-if('serviceWorker' in navigator) navigator.serviceWorker.register('/static/sw.js').catch(()=>{});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
