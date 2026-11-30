@@ -71,6 +71,17 @@ def fallback_reply(message: str) -> str:
         with db() as conn:
             conn.execute("INSERT INTO memories(content, category) VALUES (?, ?)", (note, "user-note"))
         return "Saved that to JARVIS memory."
+    if lower in ("show my tasks", "show tasks", "list tasks", "my tasks", "tasks"):
+        with db() as conn:
+            rows = conn.execute("SELECT title, status FROM tasks ORDER BY id DESC LIMIT 20").fetchall()
+        if not rows:
+            return "You have no tasks yet. Say 'add task followed by the task name' to create one."
+        return "Your tasks:\\n" + "\\n".join(f"- {r['title']} [{r['status']}]" for r in rows)
+    if lower in ("show my memories", "show memories", "list memories", "my memory", "memory"):
+        items = get_memories(limit=20)
+        if not items:
+            return "Your memory is empty. Say 'remember ...' to save a note."
+        return "Saved memories:\\n" + "\\n".join(f"- {m['content']}" for m in items)
     if lower.startswith(("add task ", "task:")):
         title = text.split(":", 1)[1].strip() if ":" in text else text[9:].strip()
         if not title:
@@ -123,6 +134,11 @@ def get_memories(limit: int = 50) -> list[dict[str, Any]]:
 @app.get("/")
 def home() -> FileResponse:
     return FileResponse(FRONTEND / "index.html")
+
+
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    return FileResponse(FRONTEND / "sw.js", media_type="application/javascript")
 
 
 @app.get("/api/health")
